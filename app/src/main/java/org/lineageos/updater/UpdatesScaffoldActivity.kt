@@ -310,14 +310,17 @@ private fun UpdatesActionPane(
     val updatesCheckUiState = rememberUpdatesCheckUiState(model.state)
 
     Column(modifier = modifier) {
-        UpdatesCheck(
-            model = model,
-            uiState = updatesCheckUiState,
-            onCheckClick = onRefreshClick,
-        )
+        val otaAvailable = context.resources.getBoolean(R.bool.unknownos_ota_available)
+        if (otaAvailable) {
+            UpdatesCheck(
+                model = model,
+                uiState = updatesCheckUiState,
+                onCheckClick = onRefreshClick,
+            )
+        }
         UpdateList(
             items = updateItems,
-            isUpdatesCheckStatusVisible = updatesCheckUiState.isStatusVisible,
+            isUpdatesCheckStatusVisible = otaAvailable && updatesCheckUiState.isStatusVisible,
             onAction = { action, downloadId ->
                 val controller = updaterController ?: return@UpdateList
                 val update = controller.getUpdate(downloadId) ?: return@UpdateList

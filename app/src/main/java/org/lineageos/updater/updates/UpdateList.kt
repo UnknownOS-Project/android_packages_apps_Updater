@@ -5,6 +5,7 @@
 
 package org.lineageos.updater.updates
 
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -29,9 +30,17 @@ fun UpdateList(
 ) {
     if (items.isEmpty()) {
         if (!isUpdatesCheckStatusVisible) {
+            val otaAvailable =
+                LocalContext.current.resources.getBoolean(R.bool.unknownos_ota_available)
             UpdateZeroStatePreference(
-                text = stringResource(R.string.updates_zero_state_title),
-                description = stringResource(R.string.updates_zero_state_description),
+                text = stringResource(
+                    if (otaAvailable) R.string.updates_zero_state_title
+                    else R.string.unknownos_ota_coming_soon_title
+                ),
+                description = stringResource(
+                    if (otaAvailable) R.string.updates_zero_state_description
+                    else R.string.unknownos_ota_coming_soon_description
+                ),
             )
         }
         return

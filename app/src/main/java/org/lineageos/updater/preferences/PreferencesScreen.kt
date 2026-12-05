@@ -78,39 +78,41 @@ private fun PreferencesContent(
         }
     }
 
-    Category(title = stringResource(R.string.pref_category_background_sync)) {
-        SwitchPreference(object : SwitchPreferenceModel {
-            override val title = stringResource(R.string.menu_auto_updates_check)
-            override val summary = { autoUpdatesCheckSummary }
-            override val checked = { periodicCheckEnabled }
-            override val onCheckedChange: (Boolean) -> Unit = { value ->
-                coroutineScope.launch { repository.setPeriodicCheckEnabled(value) }
-            }
-        })
+    if (LocalContext.current.resources.getBoolean(R.bool.unknownos_ota_available)) {
+        Category(title = stringResource(R.string.pref_category_background_sync)) {
+            SwitchPreference(object : SwitchPreferenceModel {
+                override val title = stringResource(R.string.menu_auto_updates_check)
+                override val summary = { autoUpdatesCheckSummary }
+                override val checked = { periodicCheckEnabled }
+                override val onCheckedChange: (Boolean) -> Unit = { value ->
+                    coroutineScope.launch { repository.setPeriodicCheckEnabled(value) }
+                }
+            })
 
-        ListPreference(object : ListPreferenceModel {
-            override val title = stringResource(R.string.menu_auto_updates_check_interval)
-            override val enabled = { periodicCheckEnabled }
-            override val options = listOf(
-                ListPreferenceOption(
-                    id = CheckInterval.DAILY.ordinal,
-                    text = stringResource(R.string.time_unit_day),
-                ),
-                ListPreferenceOption(
-                    id = CheckInterval.WEEKLY.ordinal,
-                    text = stringResource(R.string.time_unit_week),
-                ),
-                ListPreferenceOption(
-                    id = CheckInterval.MONTHLY.ordinal,
-                    text = stringResource(R.string.time_unit_month),
-                ),
-            )
-            override val selectedId = selectedCheckInterval
-            override val onIdSelected: (Int) -> Unit = { id ->
-                val interval = CheckInterval.entries.getOrElse(id) { CheckInterval.default }
-                coroutineScope.launch { repository.setCheckInterval(interval) }
-            }
-        })
+            ListPreference(object : ListPreferenceModel {
+                override val title = stringResource(R.string.menu_auto_updates_check_interval)
+                override val enabled = { periodicCheckEnabled }
+                override val options = listOf(
+                    ListPreferenceOption(
+                        id = CheckInterval.DAILY.ordinal,
+                        text = stringResource(R.string.time_unit_day),
+                    ),
+                    ListPreferenceOption(
+                        id = CheckInterval.WEEKLY.ordinal,
+                        text = stringResource(R.string.time_unit_week),
+                    ),
+                    ListPreferenceOption(
+                        id = CheckInterval.MONTHLY.ordinal,
+                        text = stringResource(R.string.time_unit_month),
+                    ),
+                )
+                override val selectedId = selectedCheckInterval
+                override val onIdSelected: (Int) -> Unit = { id ->
+                    val interval = CheckInterval.entries.getOrElse(id) { CheckInterval.default }
+                    coroutineScope.launch { repository.setCheckInterval(interval) }
+                }
+            })
+        }
     }
 
     Category(title = stringResource(R.string.pref_category_download_install)) {

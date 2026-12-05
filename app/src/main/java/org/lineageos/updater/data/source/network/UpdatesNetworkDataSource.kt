@@ -34,6 +34,8 @@ class UpdatesNetworkDataSource(private val context: Context) {
         .build()
 
     fun fetchUpdates(): List<NetworkUpdate> {
+        if (!context.resources.getBoolean(R.bool.unknownos_ota_available)) return emptyList()
+
         val request = Request.Builder()
             .url(serverUrl)
             .build()

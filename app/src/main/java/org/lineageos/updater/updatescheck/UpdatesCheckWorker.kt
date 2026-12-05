@@ -5,6 +5,7 @@
 
 package org.lineageos.updater.updatescheck
 
+import org.lineageos.updater.R
 import android.content.Context
 import android.util.Log
 import androidx.work.BackoffPolicy
@@ -61,6 +62,8 @@ class UpdatesCheckWorker(
 
         @JvmStatic
         fun scheduleOneshotCheck(context: Context) {
+            if (!context.resources.getBoolean(R.bool.unknownos_ota_available)) return
+
             WorkManager.getInstance(context).enqueueUniqueWork(
                 WORK_NAME_ONESHOT,
                 ExistingWorkPolicy.KEEP,
@@ -72,6 +75,10 @@ class UpdatesCheckWorker(
 
         @JvmStatic
         fun schedulePeriodicCheck(context: Context) {
+            if (!context.resources.getBoolean(R.bool.unknownos_ota_available)) {
+                cancelPeriodicCheck(context)
+                return
+            }
             CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
                 val prefs =
                     (context.applicationContext as UpdaterApplication).userPreferencesRepository
@@ -87,6 +94,10 @@ class UpdatesCheckWorker(
 
         @JvmStatic
         fun reschedulePeriodicCheck(context: Context) {
+            if (!context.resources.getBoolean(R.bool.unknownos_ota_available)) {
+                cancelPeriodicCheck(context)
+                return
+            }
             CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
                 val prefs =
                     (context.applicationContext as UpdaterApplication).userPreferencesRepository

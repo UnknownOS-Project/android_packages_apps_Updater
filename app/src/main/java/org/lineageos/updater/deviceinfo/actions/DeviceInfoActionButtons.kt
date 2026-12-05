@@ -50,15 +50,17 @@ fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
         val buttonColors = ButtonDefaults.textButtonColors(
             contentColor = MaterialTheme.colorScheme.onSurface,
         )
-        TextButton(
-            onClick = {
-                val url = context.getString(R.string.menu_changelog_url, DeviceInfoUtils.device)
-                val intent = Intent(Intent.ACTION_VIEW, url.toUri())
-                context.startActivity(intent)
-            },
-            colors = buttonColors,
-        ) {
-            Text(text = stringResource(R.string.show_changelog))
+        if (context.resources.getBoolean(R.bool.unknownos_ota_available)) {
+            TextButton(
+                onClick = {
+                    val url = context.getString(R.string.menu_changelog_url, DeviceInfoUtils.device)
+                    val intent = Intent(Intent.ACTION_VIEW, url.toUri())
+                    context.startActivity(intent)
+                },
+                colors = buttonColors,
+            ) {
+                Text(text = stringResource(R.string.show_changelog))
+            }
         }
         TextButton(
             onClick = {

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UnknownOS: the sliced U logo, for the update screen banner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="86dp"
+    android:height="100dp"
+    android:viewportWidth="284"
+    android:viewportHeight="329">
+    <group android:translateX="-104" android:translateY="-91">
+        <group android:translateX="8" android:translateY="-14">
+            <clip-path android:pathData="M0 0 H500 V200 L0 300 Z" />
+            <path android:pathData="M130 105 H205 V290 A45 45 0 0 0 295 290 V105 H370 V290 A120 120 0 0 1 130 290 Z" android:fillColor="#00E6E6" />
+        </group>
+        <group android:translateX="18" android:translateY="-14">
+            <clip-path android:pathData="M0 0 H500 V200 L0 300 Z" />
+            <path android:pathData="M130 105 H205 V290 A45 45 0 0 0 295 290 V105 H370 V290 A120 120 0 0 1 130 290 Z" android:fillColor="#FFFFFF" />
+        </group>
+        <group android:translateX="-26" android:translateY="10">
+            <clip-path android:pathData="M0 300 L500 200 V500 H0 Z" />
+            <path android:pathData="M130 105 H205 V290 A45 45 0 0 0 295 290 V105 H370 V290 A120 120 0 0 1 130 290 Z" android:fillColor="#FF0A45" />
+        </group>
+        <group android:translateX="-16" android:translateY="10">
+            <clip-path android:pathData="M0 300 L500 200 V500 H0 Z" />
+            <path android:pathData="M130 105 H205 V290 A45 45 0 0 0 295 290 V105 H370 V290 A120 120 0 0 1 130 290 Z" android:fillColor="#FFFFFF" />
+        </group>
+    </group>
+</vector>

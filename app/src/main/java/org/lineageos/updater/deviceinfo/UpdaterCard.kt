@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -26,11 +27,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -48,14 +47,12 @@ import org.lineageos.updater.R
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-// Brand guide: "Mark height based on text x-height". Approximate Roboto x-height from font size.
-private const val MARK_X_HEIGHT_RATIO = 0.55f
-
-// Brand guide: "Do not warp, transform". Derive width from height to keep logo proportions.
-private const val MARK_WIDTH_MULTIPLIER = 2.5f
+// UnknownOS mark: as tall as the version digits, with the logo's proportions.
+private const val MARK_HEIGHT_RATIO = 0.75f
+private const val MARK_ASPECT_RATIO = 0.863f
 
 // Brand guide: "higher numbers' lower edges". Scale the gap from the mark, not a fixed dp.
-private const val VERSION_MARK_SPACING_RATIO = 0.10f
+private const val VERSION_MARK_SPACING_RATIO = 0.30f
 
 // Pattern: preferred circle radius before snapping the pattern to the card height.
 private const val PATTERN_BASE_RADIUS_DP = 25
@@ -220,9 +217,9 @@ fun UpdaterCard(
     }
 
     val markHeight = remember(versionStyle, density) {
-        with(density) { (versionStyle.fontSize.toPx() * MARK_X_HEIGHT_RATIO).toDp() }
+        with(density) { (versionStyle.fontSize.toPx() * MARK_HEIGHT_RATIO).toDp() }
     }
-    val markWidth = markHeight * MARK_WIDTH_MULTIPLIER
+    val markWidth = markHeight * MARK_ASPECT_RATIO
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -248,14 +245,11 @@ fun UpdaterCard(
                         .padding(SettingsDimension.paddingLarge),
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.lineage_mark_tight),
+                        painter = painterResource(R.drawable.unknownos_mark),
                         contentDescription = stringResource(R.string.brand_name),
                         modifier = Modifier
-                            .width(markWidth)
+                            .size(width = markWidth, height = markHeight)
                             .alignBy { it.measuredHeight },
-                        contentScale = ContentScale.FillWidth,
-                        // Brand guide: "Use white when on dark backgrounds".
-                        colorFilter = ColorFilter.tint(onBrandColor),
                     )
 
                     Spacer(modifier = Modifier.width(markWidth * VERSION_MARK_SPACING_RATIO))

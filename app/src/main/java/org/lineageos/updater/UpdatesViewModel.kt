@@ -5,6 +5,7 @@
 
 package org.lineageos.updater
 
+import org.lineageos.updater.R
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -81,6 +82,9 @@ class UpdatesViewModel(
     }
 
     fun fetchUpdates() {
+        if (!getApplication<UpdaterApplication>().resources
+                .getBoolean(R.bool.unknownos_ota_available)
+        ) return
         if (_uiState.value.isCheckingForUpdates) return
 
         viewModelScope.launch {
