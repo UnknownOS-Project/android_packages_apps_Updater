@@ -8,13 +8,13 @@
     <color name="brand_primary">#000000</color>
 
     <!-- Tiled pattern overlay color for the header card. -->
-    <color name="brand_pattern">#0B4F4F</color>
+    <color name="brand_pattern">#0B3D1A</color>
 
-    <!-- Content color on the header (text, icons, mark). Always white on teal. -->
+    <!-- Content color on the header (text, icons, mark). Always white on the dark header. -->
     <color name="on_brand_surface">#FFFFFF</color>
 
     <!-- Sheen gradient color -->
-    <color name="brand_sheen">#00E6E6</color>
+    <color name="brand_sheen">#39FF14</color>
 
     <!-- URL template for opening the device-specific downloads page from the update menu. -->
     <string name="menu_downloads_url" translatable="false">https://download.lineageos.org/devices/<xliff:g id="device_name">%1$s</xliff:g>/builds</string>
